@@ -1,10 +1,7 @@
 # TODO Application with Quarkus
 
 
-Branches:
-
-* `master` - use H2 (in memory), no native support
-* `postgresql` - use posgresql, support native mode 
+Updated version of https://github.com/quarkusio/todo-demo-app
 
 ## Compilation
 
