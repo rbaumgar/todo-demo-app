@@ -7,7 +7,7 @@ Updated version of https://github.com/quarkusio/todo-demo-app
 
 ```bash
 mvn package
-java -jar target/todo-backend-1.0-SNAPSHOT-runner.jar
+java -jar target/quarkus-app/quarkus-run.jar
 ```
 
 Then, open: http://localhost:8080/
@@ -25,17 +25,18 @@ Then, open: http://localhost:8080/
 Run:
 
 ```bash
-docker run --ulimit memlock=-1:-1 -it --rm=true --memory-swappiness=0 \
+mkdir -p /tmp/quarkus-scott-pg-run
+podman run -it --rm \
     --name postgres-quarkus-rest-http-crud \
     -e POSTGRES_USER=restcrud \
     -e POSTGRES_PASSWORD=restcrud \
     -e POSTGRES_DB=rest-crud \
-    -p 5432:5432 postgres:10.5
+    -v /tmp/quarkus-scott-pg-run:/var/run/postgresql:Z \
+    -p 5432:5432 postgres:17
 ```
 
 ## Other links
 
-- http://localhost:8080/q/graphql-ui: GraphQL UI
 - http://localhost:8080/q/health: Health Check
 - http://localhost:8080/q/health-ui: Health UI
 - http://localhost:8080/q/health/group: Health Group Check
@@ -48,3 +49,14 @@ docker run --ulimit memlock=-1:-1 -it --rm=true --memory-swappiness=0 \
 - http://localhost:8080/q/openapi: Open API Schema document
 - http://localhost:8080/q/swagger-ui: Open API UI
 
+- http://localhost:8080/q/graphql-ui: GraphQL UI: {query:allTodos { id title completed order url }}
+curl -X POST http://localhost:8080/graphql \
+  -H 'Content-Type: application/json' \
+  --data '{"query":"{ allTodos { id title completed order url } }"}'
+
+{ "data": { "allTodos": [
+      { "id": 1, "title": "Introduction to Quarkus", "completed": true,  "order": 0, "url": null },
+      { "id": 2, "title": "Hibernate with Panache",  "completed": false, "order": 1, "url": null },
+      { "id": 3, "title": "Visit Quarkus web site",  "completed": false, "order": 2, "url": "https://quarkus.io" },
+      { "id": 4, "title": "Star Quarkus project",    "completed": false, "order": 3, "url": "https://github.com/quarkusio/quarkus/" }
+    ] } }
